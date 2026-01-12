@@ -1,0 +1,449 @@
+# =============================================================================
+# Data Sources Configuration
+# =============================================================================
+# This YAML file defines all data sources and their entities
+# Used by Airflow DAGs to dynamically configure ingestion tasks
+
+sources:
+  # ===========================================================================
+  # Business Central
+  # ===========================================================================
+  business_central:
+    name: "Business Central"
+    type: "api"
+    auth_type: "oauth2"
+    enabled: true
+    schedule: "0 6 * * *"  # Daily at 6 AM
+    
+    connection:
+      token_url: "${BC_TOKEN_URL}"
+      client_id: "${BC_CLIENT_ID}"
+      client_secret: "${BC_CLIENT_SECRET}"
+      base_url: "${BC_BASE_URL}"
+      scope: "https://api.businesscentral.dynamics.com/.default"
+    
+    request_config:
+      timeout_connect: 180
+      timeout_read: 300
+      max_retries: 5
+      retry_backoff: [2, 4, 8, 16, 30]
+    
+    entities:
+      dimension_set_entries:
+        endpoint: "DimensionSetEntries"
+        key_field: "Dimension_Set_ID"
+        enabled: true
+        incremental: false
+        
+      inventory_test1:
+        endpoint: "InventoryTest1"
+        key_field: "Entry_No"
+        enabled: true
+        incremental: false
+        
+      inventory_test2:
+        endpoint: "InventoryTest2"
+        key_field: "Entry_No"
+        enabled: true
+        incremental: false
+        
+      item_cards:
+        endpoint: "ItemCards"
+        key_field: "No"
+        enabled: true
+        incremental: false
+        
+      item_categories:
+        endpoint: "ItemCategories"
+        key_field: "Code"
+        enabled: true
+        incremental: false
+        
+      item_ledger_entries:
+        endpoint: "ItemLedgerEntries"
+        key_field: "Entry_No"
+        enabled: true
+        incremental: true
+        incremental_field: "Entry_No"
+        
+      locations:
+        endpoint: "Locations"
+        key_field: "Code"
+        enabled: true
+        incremental: false
+        
+      pa_pbi_customers:
+        endpoint: "PA_PBI_Customers"
+        key_field: "No"
+        enabled: true
+        incremental: false
+        
+      pa_pbi_dimension_defaults:
+        endpoint: "PA_PBI_DimensionDefaults"
+        key_field: "No"
+        enabled: true
+        incremental: false
+        
+      pa_pbi_purch_order_lne:
+        endpoint: "PA_PBI_PurchOrderLne"
+        key_field: "Document_No"
+        enabled: true
+        incremental: false
+        
+      pa_pbi_sales_credits_hdr:
+        endpoint: "PA_PBI_SalesCreditsHdr"
+        key_field: "Document_No"
+        enabled: true
+        incremental: true
+        incremental_field: "Document_No"
+        
+      pa_pbi_sales_credits_lne:
+        endpoint: "PA_PBI_SalesCreditsLne"
+        key_field: "Document_No"
+        enabled: true
+        incremental: true
+        incremental_field: "Document_No"
+        
+      pa_pbi_sales_lines:
+        endpoint: "PA_PBI_SalesLines"
+        key_field: "Document_No"
+        enabled: true
+        incremental: false
+
+  # ===========================================================================
+  # Shopify API
+  # ===========================================================================
+  shopify:
+    name: "Shopify"
+    type: "api"
+    auth_type: "basic"
+    enabled: true
+    schedule: "0 7 * * *"  # Daily at 7 AM
+    
+    connection:
+      base_url: "${SHOPIFY_API_URL}"
+      username: "${SHOPIFY_USERNAME}"
+      password: "${SHOPIFY_PASSWORD}"
+    
+    request_config:
+      timeout_connect: 120
+      timeout_read: 120
+      max_retries: 3
+      retry_backoff: [2, 4, 8]
+    
+    entities:
+      # Discount Module
+      discount_codes_combines_with:
+        endpoint: "DiscountCodesCombinesWith"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+        
+      discount_order_list:
+        endpoint: "DiscountOrders"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+        
+      discount_application_list:
+        endpoint: "DiscountApplications"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+        
+      discount_code_list:
+        endpoint: "DiscountCodes"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+        
+      order_fulfillment_list:
+        endpoint: "OrderFulfillments"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+        
+      order_fulfillment_location_list:
+        endpoint: "OrderFulfillmentLocations"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+        
+      order_line_item_list:
+        endpoint: "OrderLineItems"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+        
+      discount_code_total_sales_list:
+        endpoint: "DiscountCodeTotalSales"
+        key_field: "id"
+        enabled: true
+        module: "discount"
+      
+      # Fulfillment Module
+      fulfillment_order_fulfillment_list:
+        endpoint: "FulfillmentOrderFulfillments"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      orders_fulfillment_location_list:
+        endpoint: "OrdersFulfillmentLocations"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      orders_fulfillment_orders_list:
+        endpoint: "OrdersFulfillmentOrders"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      orders_fulfillment_service_list:
+        endpoint: "OrdersFulfillmentServices"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      fulfillment_orders_line_items_list:
+        endpoint: "FulfillmentOrdersLineItems"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      orders_fulfillments_list:
+        endpoint: "OrdersFulfillments"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      orders_line_items_list:
+        endpoint: "OrdersLineItems"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      fulfillment_orders_list:
+        endpoint: "FulfillmentOrders"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+        
+      orders_fulfillments_tracking_info_list:
+        endpoint: "OrdersFulfillmentsTrackingInfo"
+        key_field: "id"
+        enabled: true
+        module: "fulfillment"
+      
+      # Inventory Module
+      inventory_items_list:
+        endpoint: "InventoryItems"
+        key_field: "id"
+        enabled: true
+        module: "inventory"
+        
+      inventory_item_level_list:
+        endpoint: "InventoryItemLevels"
+        key_field: "id"
+        enabled: true
+        module: "inventory"
+        
+      inventory_items_inventory_levels_location_list:
+        endpoint: "InventoryItemsInventoryLevelsLocation"
+        key_field: "id"
+        enabled: true
+        module: "inventory"
+        
+      inventory_items_inventory_levels_quantities_list:
+        endpoint: "InventoryItemsInventoryLevelsQuantities"
+        key_field: "id"
+        enabled: true
+        module: "inventory"
+        
+      products_list:
+        endpoint: "Products"
+        key_field: "id"
+        enabled: true
+        module: "inventory"
+        
+      product_variants_list:
+        endpoint: "ProductVariants"
+        key_field: "id"
+        enabled: true
+        module: "inventory"
+        
+      product_variants_fulfillment_service_location_list:
+        endpoint: "ProductVariantsFulfillmentServiceLocation"
+        key_field: "id"
+        enabled: true
+        module: "inventory"
+      
+      # Sales Module
+      orders_billing_address_list:
+        endpoint: "OrdersBillingAddress"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_channel_information_channel_definition_list:
+        endpoint: "OrdersChannelInformationChannelDefinition"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_channel_information_list:
+        endpoint: "OrdersChannelInformation"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_line_items_discounted_unit_price_set_list:
+        endpoint: "OrdersLineItemsDiscountedUnitPriceSet"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      draft_orders_order_list:
+        endpoint: "DraftOrdersOrder"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_fulfillments_location_list:
+        endpoint: "OrdersFulfillmentsLocation"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      sales_orders_line_items_list:
+        endpoint: "SalesOrdersLineItems"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      sales_orders_fulfillments_list:
+        endpoint: "SalesOrdersFulfillments"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      sales_orders_list:
+        endpoint: "SalesOrders"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_line_items_original_unit_price_set_list:
+        endpoint: "OrdersLineItemsOriginalUnitPriceSet"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_current_total_price_set_list:
+        endpoint: "OrdersCurrentTotalPriceSet"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_shipping_address_list:
+        endpoint: "OrdersShippingAddress"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+        
+      orders_line_items_total_discount_set_list:
+        endpoint: "OrdersLineItemsTotalDiscountSet"
+        key_field: "id"
+        enabled: true
+        module: "sales"
+      
+      # Payment Module
+      payment_order_line_item_list:
+        endpoint: "PaymentOrderLineItems"
+        key_field: "id"
+        enabled: true
+        module: "payment"
+        guid: "${SHOPIFY_GUID_PAYMENT}"
+        
+      payment_order_list:
+        endpoint: "PaymentOrders"
+        key_field: "id"
+        enabled: true
+        module: "payment"
+        guid: "${SHOPIFY_GUID_PAYMENT}"
+        
+      payment_order_transaction_list:
+        endpoint: "PaymentOrderTransactions"
+        key_field: "id"
+        enabled: true
+        module: "payment"
+        guid: "${SHOPIFY_GUID_PAYMENT}"
+        
+      payment_product_list:
+        endpoint: "PaymentProducts"
+        key_field: "id"
+        enabled: true
+        module: "payment"
+        guid: "${SHOPIFY_GUID_PAYMENT}"
+        
+      payment_transaction_list:
+        endpoint: "PaymentTransactions"
+        key_field: "id"
+        enabled: true
+        module: "payment"
+        guid: "${SHOPIFY_GUID_PAYMENT}"
+      
+      # Price Module
+      price_inventory_price_range_list:
+        endpoint: "PriceInventoryPriceRange"
+        key_field: "id"
+        enabled: true
+        module: "price"
+        
+      price_product_list:
+        endpoint: "PriceProducts"
+        key_field: "id"
+        enabled: true
+        module: "price"
+
+  # ===========================================================================
+  # SFTP (Shopify Reports)
+  # ===========================================================================
+  sftp:
+    name: "SFTP Reports"
+    type: "sftp"
+    enabled: true
+    schedule: "0 8 * * *"  # Daily at 8 AM
+    
+    connection:
+      host: "${FTP_HOST}"
+      port: "${FTP_PORT}"
+      username: "${FTP_USERNAME}"
+      password: "${FTP_PASSWORD}"
+      base_path: "${FTP_BASE_PATH}"
+    
+    entities:
+      order_report:
+        file_prefix: "order_table"
+        key_field: "order_id"
+        enabled: true
+        file_format: "excel"
+        
+      sales_report:
+        file_prefix: "sales_table"
+        key_field: "product_title"
+        enabled: true
+        file_format: "excel"
+        
+      velocity_report:
+        file_prefix: "velocity_table"
+        key_field: "product_id"
+        enabled: true
+        file_format: "excel"
+        
+      sales_by_country_report:
+        file_prefix: "sales_report_by_country"
+        key_field: "order_id"
+        enabled: true
+        file_format: "excel"

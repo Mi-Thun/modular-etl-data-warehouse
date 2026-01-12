@@ -1,0 +1,63 @@
+-- models/staging/business_central/stg_bc_item_ledger_entries.sql
+-- Staging model for Business Central item ledger entries (incremental)
+
+{{
+    config(
+        materialized='incremental',
+        schema='staging',
+        unique_key='entry_no',
+        incremental_strategy='merge'
+    )
+}}
+
+with source as (
+    select * from {{ source('business_central', 'item_ledger_entries') }}
+    {% if is_incremental() %}
+    where _loaded_at > (select max(loaded_at) from {{ this }})
+    {% endif %}
+),
+
+staged as (
+    select
+        -- Primary key
+        entry_no,
+        
+        -- Item reference
+        item_no as item_number,
+        
+        -- Transaction details
+        posting_date,
+        entry_type,
+        document_type,
+        document_no as document_number,
+        
+        -- Quantities
+        quantity,
+        invoiced_quantity,
+        remaining_quantity,
+        
+        -- Financial
+        cost_amount_actual,
+        cost_amount_expected,
+        sales_amount_actual,
+        sales_amount_expected,
+        
+        -- Location
+        location_code,
+        
+        -- Dimensions
+        global_dimension_1_code as dimension_1_code,
+        global_dimension_2_code as dimension_2_code,
+        
+        -- Source
+        source_type,
+        source_no as source_number,
+        
+        -- Metadata
+        _loaded_at as loaded_at,
+        current_timestamp as transformed_at
+        
+    from source
+)
+
+select * from staged

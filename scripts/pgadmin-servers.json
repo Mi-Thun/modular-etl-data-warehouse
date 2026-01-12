@@ -1,0 +1,14 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "DWH PostgreSQL",
+            "Group": "Servers",
+            "Host": "postgres",
+            "Port": 5432,
+            "MaintenanceDB": "dwh",
+            "Username": "dwh",
+            "SSLMode": "prefer",
+            "PassFile": "/tmp/pgpassfile"
+        }
+    }
+}

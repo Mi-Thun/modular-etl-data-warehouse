@@ -1,0 +1,70 @@
+name: 'dwh'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dwh'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  # Default zone for data processing
+  default_zone: 'USA'
+  
+  # Enable/disable source transformations
+  transform_business_central: true
+  transform_shopify: true
+  transform_sftp: true
+
+models:
+  dwh:
+    # Staging models - 1:1 with source tables
+    staging:
+      +schema: staging
+      +materialized: view
+      +tags: ['staging']
+      
+      business_central:
+        +tags: ['business_central']
+      
+      shopify:
+        +tags: ['shopify']
+      
+      sftp:
+        +tags: ['sftp']
+    
+    # Intermediate models - business logic
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+      +tags: ['intermediate']
+    
+    # Marts - final analytical models
+    marts:
+      +schema: marts
+      +materialized: table
+      +tags: ['marts']
+      
+      core:
+        +tags: ['core']
+      
+      finance:
+        +tags: ['finance']
+      
+      inventory:
+        +tags: ['inventory']
+      
+      sales:
+        +tags: ['sales']
+
+seeds:
+  dwh:
+    +schema: seeds

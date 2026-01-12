@@ -1,0 +1,34 @@
+-- Staging model for Business Central Item Cards
+-- This creates a clean view of the item cards data
+
+{{
+    config(
+        materialized='view',
+        tags=['staging', 'business_central']
+    )
+}}
+
+with source as (
+    select * from {{ source('staging_bc', 'bc_item_cards') }}
+),
+
+cleaned as (
+    select
+        id,
+        no as item_no,
+        description,
+        type as item_type,
+        base_unit_of_measure,
+        inventory,
+        unit_cost,
+        unit_price,
+        vendor_no,
+        item_category_code,
+        blocked,
+        zone,
+        extracted_at,
+        current_timestamp as transformed_at
+    from source
+)
+
+select * from cleaned

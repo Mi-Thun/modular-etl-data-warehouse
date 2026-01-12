@@ -1,0 +1,65 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Raw data loaded from API sources"
+    tables:
+      - name: api_data
+        description: "Generic raw API data storage"
+        columns:
+          - name: id
+            description: "Primary key"
+          - name: source_name
+            description: "Data source name (business_central, shopify, sftp)"
+          - name: entity_name
+            description: "Entity/table name"
+          - name: record_id
+            description: "Unique record identifier from source"
+          - name: data
+            description: "JSON data payload"
+          - name: zone
+            description: "Geographic zone"
+          - name: extracted_at
+            description: "Extraction timestamp"
+
+  - name: staging_bc
+    schema: staging
+    description: "Staging tables for Business Central data"
+    tables:
+      - name: bc_dimension_set_entries
+        description: "Business Central dimension set entries"
+      - name: bc_item_cards
+        description: "Business Central item cards"
+      - name: bc_item_ledger_entries
+        description: "Business Central item ledger entries"
+      - name: bc_locations
+        description: "Business Central locations"
+      - name: bc_pa_pbi_customers
+        description: "Business Central PA PBI customers"
+
+  - name: staging_shopify
+    schema: staging
+    description: "Staging tables for Shopify data"
+    tables:
+      - name: shopify_orders
+        description: "Shopify orders"
+      - name: shopify_order_line_items
+        description: "Shopify order line items"
+      - name: shopify_products
+        description: "Shopify products"
+      - name: shopify_inventory_items
+        description: "Shopify inventory items"
+      - name: shopify_inventory_levels
+        description: "Shopify inventory levels"
+
+  - name: staging_sftp
+    schema: staging
+    description: "Staging tables for SFTP report data"
+    tables:
+      - name: sftp_order_report
+        description: "SFTP order report data"
+      - name: sftp_sales_report
+        description: "SFTP sales report data"
+      - name: sftp_velocity_report
+        description: "SFTP velocity report data"

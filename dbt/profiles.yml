@@ -1,0 +1,26 @@
+dwh:
+  target: prod
+  outputs:
+    prod:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'postgres') }}"
+      port: 5432
+      user: "{{ env_var('POSTGRES_USER', 'dwh') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'dwh123') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'dwh') }}"
+      schema: staging
+      threads: 4
+      keepalives_idle: 0
+      connect_timeout: 30
+    
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: 5432
+      user: "{{ env_var('POSTGRES_USER', 'dwh') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'dwh123') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'dwh') }}"
+      schema: dev
+      threads: 2
+      keepalives_idle: 0
+      connect_timeout: 30

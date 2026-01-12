@@ -1,0 +1,41 @@
+-- models/staging/business_central/stg_bc_locations.sql
+-- Staging model for Business Central locations
+
+{{
+    config(
+        materialized='view',
+        schema='staging'
+    )
+}}
+
+with source as (
+    select * from {{ source('business_central', 'locations') }}
+),
+
+staged as (
+    select
+        -- Primary key
+        code as location_code,
+        
+        -- Location attributes
+        name as location_name,
+        address as location_address,
+        city as location_city,
+        country_region_code as country_code,
+        phone_no as phone_number,
+        
+        -- Warehouse settings
+        bin_mandatory as is_bin_mandatory,
+        require_pick as requires_pick,
+        require_put_away as requires_put_away,
+        require_receive as requires_receive,
+        require_shipment as requires_shipment,
+        
+        -- Metadata
+        _loaded_at as loaded_at,
+        current_timestamp as transformed_at
+        
+    from source
+)
+
+select * from staged
